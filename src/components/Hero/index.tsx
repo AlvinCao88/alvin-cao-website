@@ -1,57 +1,46 @@
-"use client";
-import PFP from "@/assets/pfp.jpg";
-// import resume from "../../assets/"
 import Image from "next/image";
-import SpinningCube from "@/components/SpinningCube";
+import PFP from "@/assets/pfp.jpg";
+import ResumeButton from "@/components/ResumeButton";
 
 export default function Hero() {
   return (
-    <div
+    <section
       id="home"
-      className="align-center flex flex-none flex-col lg:flex-row h-auto flex-nowrap justify-between overflow-hidden relative w-full top-24 pb-24 pl-0"
+      className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-10 md:grid-cols-[1.35fr_1fr] md:gap-16 md:pb-28 md:pt-16"
     >
-      <div className="w-full lg:w-1/2 ">
-        <div className="font-title text-2xl text-center lg:text-7xl text-primary pl-6 transition-all duration-300 hover:bg-gradient-to-r hover:from-secondary hover:to-accent hover:bg-clip-text hover:text-transparent">
+      <div>
+        <h1 className="gradient-hover w-fit font-title text-5xl leading-[1.1] sm:text-6xl lg:text-7xl">
           &lt;Hey, I&apos;m Alvin/&gt;
-        </div>
-        <div className="flex-start flex flex-none flex-col flex-nowrap gap-20 h-auto justify-center overflow-hidden p-0 relative w-full">
-        <div className="text-2xl text-text mt-4 ml-6 font-body">
-          I&apos;m a student at the University of Toronto, passionate about software and eager to learn. 
-          <br/>Fun facts: I enjoy football not the American kind. 
-</div>
-          <div className="flex justify-center">
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl font-bold text-text mt-4 ml-6 font-body border-2 border-accent py-3 px-6 rounded-xl shadow-lg hover:scale-110 hover:brightness-110 transition-all duration-300"
-            >
-              📄 View Resume
-            </a>
-          </div>
-
-          <div className="flex items-center text-xl border-4 border-accent border-l-0 rounded-r-full shadow-inner w-fit p-2 mt-4 font-body font-bold">
-            Located in Toronto
-            <div className="p-2">
-              <SpinningCube />
-            </div>
-          </div>
+        </h1>
+        <p className="mt-8 max-w-[46ch] text-xl leading-relaxed text-muted">
+          I&apos;m wrapping up my Computer Science degree at the University of Toronto, passionate
+          about software and eager to learn.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <ResumeButton />
+          <a href="#Projects" className="link">
+            See my projects
+          </a>
         </div>
       </div>
 
-      <div className="flex flex-row-reverse flex-nowrap gap-2.5 h-auto overflow-hidden w-2/5 ml-0">
-        <div 
-        className="hidden md:flex flex-col items-center justify-center h-full w-3/4"
-        >
+      {/* Loading-screen card */}
+      <div className="frame unveil mx-auto w-full max-w-xs md:max-w-sm">
+        <div className="frame-inner relative aspect-[3/4] bg-panel">
           <Image
             src={PFP}
-            alt="pfp"
-            className="w-full h-auto rounded-l-[64px] mx-auto border-4 border-border"
-            priority={false}
+            alt="Alvin taking a photo in a mirror"
+            fill
+            priority
+            sizes="(min-width: 768px) 384px, 320px"
+            className="unveil-image object-cover"
           />
-          {/* <div className="text-2xl p-2 font-title">Software Developer</div> */}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07151d] via-[#07151dcc] to-transparent px-6 pb-7 pt-20 text-center text-[#f0e9d8]">
+            <p className="font-title text-3xl">Alvin Cao</p>
+            <p className="mt-1">Toronto, Ontario</p>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

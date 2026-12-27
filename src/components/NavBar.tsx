@@ -1,83 +1,53 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
-import ToggleMode from "./ToggleMode";
+import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
+import ToggleMode from "./ToggleMode";
 
-const NavBar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+export type NavLink = { href: string; label: string };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const toggleMenu = () => setMobileOpen(!mobileOpen);
+export default function NavBar({ links }: { links: NavLink[] }) {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <nav
-      className={`fixed top-4 left-1/2 transform -translate-x-1/2 w-11/12 sm:w-3/4 z-50 transition-all duration-500 ease-in-out text-lg md:text-2xl ${
-        scrolled
-          ? "bg-background shadow-md rounded-3xl border-2 border-border"
-          : "bg-transparent"
-      }`}
-    >
-      <div
-        className={`flex items-center px-6 py-3 ${
-          scrolled ? "justify-between" : "justify-end"
-        }`}
-      >
-        {scrolled && (
-          <Link href="/" className="font-title text-primary">
-            &lt;Alvin/&gt;
-          </Link>
-        )}
+    <nav aria-label="Main" className="sticky top-0 z-50 border-b bg-background">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <Link href="/" onClick={close} className="gradient-hover font-title text-2xl text-accent lg:text-4xl">
+          &lt;Alvin/&gt;
+        </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden sm:flex items-center gap-5">
-          <Link href="/">Home</Link>
-          <Link href="#Experience">Experience</Link>
-          <Link href="/#Projects">Projects</Link>
+        <div className="flex items-center gap-7">
+          <div className="hidden items-center gap-7 md:flex lg:gap-9 lg:text-xl">
+            {links.map(({ href, label }) => (
+              <Link key={href} href={href} className="hover:text-primary">
+                {label}
+              </Link>
+            ))}
+          </div>
           <ToggleMode />
+          <button
+            type="button"
+            className="p-1 md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            {open ? <FaTimes size={22} /> : <FaBars size={22} />}
+          </button>
         </div>
-
-        {/* Mobile Menu Icon */}
-        <button
-          className="sm:hidden text-primary ml-auto"
-          onClick={toggleMenu}
-          aria-label="Toggle mobile menu"
-        >
-          {mobileOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-        </button>
       </div>
 
-      {/* Mobile Dropdown Menu */}
-      {mobileOpen && (
-        <div className="flex flex-col items-start gap-3 px-6 pb-4 sm:hidden">
-          <Link href="/" onClick={toggleMenu}>
-            Home
-          </Link>
-          <Link href="#Experience" onClick={toggleMenu}>
-            Experience
-          </Link>
-          <Link href="/#Projects" onClick={toggleMenu}>
-            Projects
-          </Link>
-          <ToggleMode />
+      {open && (
+        <div className="flex flex-col px-6 pb-4 md:hidden">
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} onClick={close} className="border-t py-3 text-xl">
+              {label}
+            </Link>
+          ))}
         </div>
       )}
     </nav>
   );
-};
-
-export default NavBar;
+}

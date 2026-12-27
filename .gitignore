@@ -34,3 +34,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original photos dropped in the project root (use `npm run photos`), Windows download markers
+/*.[jJ][pP][gG]
+/*.[jJ][pP][eE][gG]
+/*.[hH][eE][iI][cC]
+*:Zone.Identifier
+*:mshield
