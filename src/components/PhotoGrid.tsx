@@ -21,20 +21,27 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+      {/* Justified rows: photos keep their shape and grow together to fill the width */}
+      <div className="flex flex-wrap gap-3">
         {photos.map((photo, i) => (
           <button
             key={photo.src}
             type="button"
             onClick={() => open(i)}
             aria-label={`View ${photo.alt}`}
-            className="relative aspect-square overflow-hidden outline-accent hover:outline hover:outline-2"
+            style={{
+              aspectRatio: `${photo.width} / ${photo.height}`,
+              flexGrow: (photo.width / photo.height) * 10,
+              flexBasis: (photo.width / photo.height) * 220,
+              maxWidth: (photo.width / photo.height) * 560,
+            }}
+            className="relative overflow-hidden outline-accent hover:outline hover:outline-2"
           >
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover transition-transform duration-300 hover:scale-105"
             />
           </button>

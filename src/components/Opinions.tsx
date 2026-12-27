@@ -4,7 +4,8 @@ import SectionHeading from "@/components/SectionHeading";
 import { getPosts } from "@/lib/content";
 
 export default function Opinions() {
-  const posts = getPosts();
+  // Same view as visitors get, even in local development.
+  const posts = getPosts().filter((post) => !post.draft);
 
   return (
     <section id="Blog" className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">

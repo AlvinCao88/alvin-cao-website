@@ -1,3 +1,32 @@
 {
-  "albums": []
+  "albums": [
+    {
+      "slug": "summer-2025",
+      "title": "Summer 2025",
+      "date": "2025-09-14",
+      "photos": [
+        {
+          "src": "/photos/summer-2025/002.webp",
+          "alt": "The CN Tower against a blue sky, framed by office buildings",
+          "width": 1080,
+          "height": 1616,
+          "caption": "CN Tower, May 2025"
+        },
+        {
+          "src": "/photos/summer-2025/001.webp",
+          "alt": "Sun flaring through tree branches and green leaves",
+          "width": 2000,
+          "height": 1333,
+          "caption": "Sun through the leaves, September 2025"
+        },
+        {
+          "src": "/photos/summer-2025/004.webp",
+          "alt": "A small red and gold steam-style train on a track through a park",
+          "width": 1270,
+          "height": 2000,
+          "caption": "Li'l Red Express, July 2025"
+        }
+      ]
+    }
+  ]
 }

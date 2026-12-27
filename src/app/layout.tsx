@@ -30,8 +30,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     { href: "/#Experience", label: "Experience" },
     { href: "/#Skills", label: "Skills" },
     { href: "/projects", label: "Projects" },
-    { href: "/blog", label: "Blog" },
     ...(getAlbums().length > 0 ? [{ href: "/photos", label: "Photos" }] : []),
+    { href: "/blog", label: "Blog" },
   ];
 
   return (
