@@ -16,6 +16,7 @@ const config: Config = {
         primary: 'var(--primary)',
         secondary: 'var(--secondary)',
         accent: 'var(--accent)',
+        'accent-text': 'var(--accent-text)',
         border: 'var(--border)',
       },
       fontSize: {
@@ -28,8 +29,8 @@ const config: Config = {
         '5xl': '5.652rem',
       },
       fontFamily: {
-        title: ['Shrikhand', 'cursive', 'Georgia', 'serif'],
-        body: ['Scope One', 'serif', 'Helvetica', 'Arial', 'sans-serif'],
+        title: ['var(--font-title)', 'cursive', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'serif', 'Helvetica', 'Arial', 'sans-serif'],
       },
       
     },

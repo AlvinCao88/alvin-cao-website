@@ -1,46 +1,21 @@
-import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
-import path from "path";
-import { promises as fs } from "fs";
+import type { Metadata } from "next";
+import ProjectCard from "@/components/ProjectCard";
+import { getProjects } from "@/lib/content";
 
-interface Project {
-  name: string;
-  description: string;
-  github?: string;
-  devpost?: string;
-  tech: string[];
-  year: number;
-}
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "Software projects, hackathons and open source work by Alvin Cao.",
+};
 
-async function getProjects() {
-  try {
-    const filePath = path.join(process.cwd(), "src/app", "project.json");
-    const data = await fs.readFile(filePath, "utf8");
-    return JSON.parse(data).projects as Project[];
-  } catch (error) {
-    console.error("Error loading projects:", error);
-    return [];
-  }
-}
-
-export default async function ProjectsPage() {
-  const projects = await getProjects();
-
+export default function ProjectsPage() {
   return (
-    <div className="container mx-auto p-8">
-      <h1 className="text-4xl font-bold mb-8 text-center">My Projects</h1>
-      <BentoGrid>
-        {projects.map((project, index) => (
-          <BentoCard
-            key={project.name}
-            name={project.name}
-            description={project.description}
-            href={project.github || project.devpost || "#"}
-            cta={project.github || project.devpost ? "View Project" : "Coming Soon"}
-            index={index}
-            totalProjects={projects.length}
-          />
+    <main className="mx-auto w-full max-w-6xl px-6 pb-16 pt-28">
+      <h1 className="mb-10 text-center font-title text-3xl md:text-5xl">Projects</h1>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {getProjects().map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
-      </BentoGrid>
-    </div>
+      </div>
+    </main>
   );
 }
