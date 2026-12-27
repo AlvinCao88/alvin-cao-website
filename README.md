@@ -48,7 +48,8 @@ This resizes the photos, removes metadata such as GPS location, and adds them to
 the album. Edit `content/photos.json` to change dates, descriptions (`alt`) or
 add a `caption`. iPhone HEIC photos need exporting as JPEG first.
 
-Blog and Photos appear in the navigation once they have something published.
+Photos appears in the navigation once there is an album. The homepage shows the
+three newest blog posts.
 
 ## Edit the homepage
 

@@ -3,7 +3,7 @@ import { Alegreya_Sans, Marcellus } from "next/font/google";
 import Footer from "@/components/Footer";
 import NavBar, { type NavLink } from "@/components/NavBar";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getAlbums, getPosts } from "@/lib/content";
+import { getAlbums } from "@/lib/content";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  // Blog and Photos join the nav once they have something published.
+  // Photos joins the nav once there is an album.
   const links: NavLink[] = [
+    { href: "/#Hobbies", label: "Hobbies" },
     { href: "/#Experience", label: "Experience" },
     { href: "/#Skills", label: "Skills" },
     { href: "/projects", label: "Projects" },
-    ...(getPosts().length > 0 ? [{ href: "/blog", label: "Blog" }] : []),
+    { href: "/blog", label: "Blog" },
     ...(getAlbums().length > 0 ? [{ href: "/photos", label: "Photos" }] : []),
-    { href: "/#Hobbies", label: "Hobbies" },
   ];
 
   return (

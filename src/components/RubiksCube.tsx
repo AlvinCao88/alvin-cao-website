@@ -105,13 +105,13 @@ export default function RubiksCube() {
     }
     history.current.push(...moves);
     setScrambled(true);
-    await play(moves, 130);
+    await play(moves, 240);
   }
 
   async function solve() {
     const moves = history.current.reverse().map((move) => ({ ...move, turn: -move.turn as Move["turn"] }));
     history.current = [];
-    await play(moves, 170);
+    await play(moves, 300);
     setScrambled(false);
   }
 

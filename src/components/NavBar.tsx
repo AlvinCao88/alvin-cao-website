@@ -14,12 +14,12 @@ export default function NavBar({ links }: { links: NavLink[] }) {
   return (
     <nav aria-label="Main" className="sticky top-0 z-50 border-b bg-background">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" onClick={close} className="font-title text-2xl text-accent">
+        <Link href="/" onClick={close} className="gradient-hover font-title text-2xl text-accent lg:text-4xl">
           &lt;Alvin/&gt;
         </Link>
 
         <div className="flex items-center gap-7">
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-7 md:flex lg:gap-9 lg:text-xl">
             {links.map(({ href, label }) => (
               <Link key={href} href={href} className="hover:text-primary">
                 {label}

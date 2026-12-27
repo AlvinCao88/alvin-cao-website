@@ -1,6 +1,7 @@
 import Experience from "@/components/Experience";
 import Hero from "@/components/Hero";
 import Hobbies from "@/components/Hobbies";
+import Opinions from "@/components/Opinions";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 
@@ -8,10 +9,11 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <Hobbies />
       <Experience />
       <Skills />
       <Projects />
-      <Hobbies />
+      <Opinions />
     </main>
   );
 }

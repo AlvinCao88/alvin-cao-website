@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PFP from "@/assets/pfp.jpg";
+import ResumeButton from "@/components/ResumeButton";
 import TypingTitles from "@/components/TypingTitles";
 import { titles } from "@/data/titles";
 
@@ -10,7 +11,7 @@ export default function Hero() {
       className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-20 pt-10 md:grid-cols-[1.35fr_1fr] md:gap-16 md:pb-28 md:pt-16"
     >
       <div>
-        <h1 className="font-title text-5xl leading-[1.1] sm:text-6xl lg:text-7xl">
+        <h1 className="gradient-hover w-fit font-title text-5xl leading-[1.1] sm:text-6xl lg:text-7xl">
           &lt;Hey, I&apos;m Alvin/&gt;
         </h1>
         <div className="mt-4">
@@ -21,9 +22,7 @@ export default function Hero() {
           about software and eager to learn.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="button">
-            View resume
-          </a>
+          <ResumeButton />
           <a href="#Projects" className="link">
             See my projects
           </a>

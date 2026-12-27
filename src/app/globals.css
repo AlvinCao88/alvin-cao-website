@@ -70,6 +70,9 @@
       0 var(--cut)
     );
   }
+  .frame-inner {
+    overflow: hidden;
+  }
   .frame {
     padding: 1.5px;
     background: var(--accent);
@@ -77,6 +80,14 @@
 
   .button {
     @apply inline-flex items-center gap-2 border border-accent px-6 py-2.5 font-bold text-text hover:bg-accent hover:text-background;
+  }
+
+  .gradient-hover {
+    background: linear-gradient(90deg, var(--ember), var(--accent), var(--primary)) text;
+    transition: color 300ms;
+  }
+  .gradient-hover:hover {
+    color: transparent;
   }
 
   .link {
