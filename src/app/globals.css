@@ -70,7 +70,7 @@
     @apply rounded-2xl border-2 border-border;
   }
   .markdown pre {
-    @apply overflow-x-auto rounded-xl border-2 border-border text-sm;
+    @apply overflow-x-auto rounded-xl border-2 border-border text-[0.875rem];
   }
   .markdown :not(pre) > code {
     @apply rounded border border-border px-1;

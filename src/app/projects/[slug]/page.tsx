@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
             alt={`${project.title} screenshot`}
             fill
             sizes="(min-width: 768px) 720px, 100vw"
-            className={project.imageFit === "contain" ? "bg-white object-contain" : "object-cover object-top"}
+            className={project.imageFit === "contain" ? "bg-white object-contain" : "object-cover object-left-top"}
           />
         </div>
       )}

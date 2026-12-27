@@ -36,7 +36,7 @@ export function TagList({ tags }: { tags: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {tags.map((tag) => (
-        <li key={tag} className="rounded-full border border-border px-3 py-0.5 text-sm">
+        <li key={tag} className="rounded-full border border-border px-3 py-0.5 text-[0.875rem]">
           {tag}
         </li>
       ))}
@@ -67,7 +67,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             fill
             sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
             className={
-              project.imageFit === "contain" ? "object-contain p-3" : "object-cover object-top"
+              project.imageFit === "contain" ? "object-contain p-3" : "object-cover object-left-top"
             }
           />
         ) : (
