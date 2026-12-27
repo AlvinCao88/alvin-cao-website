@@ -55,7 +55,6 @@ three newest blog posts.
 
 | What | File |
 | --- | --- |
-| Typing titles | `src/data/titles.ts` |
 | Experience | `src/data/experience.ts` |
 | Skills | `src/data/skills.ts` |
 | Hobbies | `src/data/hobbies.ts` |

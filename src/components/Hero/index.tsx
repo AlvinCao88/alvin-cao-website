@@ -1,8 +1,6 @@
 import Image from "next/image";
 import PFP from "@/assets/pfp.jpg";
 import ResumeButton from "@/components/ResumeButton";
-import TypingTitles from "@/components/TypingTitles";
-import { titles } from "@/data/titles";
 
 export default function Hero() {
   return (
@@ -14,9 +12,6 @@ export default function Hero() {
         <h1 className="gradient-hover w-fit font-title text-5xl leading-[1.1] sm:text-6xl lg:text-7xl">
           &lt;Hey, I&apos;m Alvin/&gt;
         </h1>
-        <div className="mt-4">
-          <TypingTitles titles={titles} />
-        </div>
         <p className="mt-8 max-w-[46ch] text-xl leading-relaxed text-muted">
           I&apos;m wrapping up my Computer Science degree at the University of Toronto, passionate
           about software and eager to learn.
