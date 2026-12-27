@@ -4,14 +4,14 @@
 
 @layer base {
   :root {
-    --background: #eef1ee;
-    --panel: #e2e8e5;
-    --text: #0c2029;
-    --muted: #4a5a60;
-    --primary: #0b6470;
-    --accent: #7d5a14;
-    --ember: #a33a2c;
-    --border: #c3cecb;
+    --background: #e3d9c5;
+    --panel: #d7cbb3;
+    --text: #2a241b;
+    --muted: #5a4f3e;
+    --primary: #1c565c;
+    --accent: #704c0e;
+    --ember: #8c3425;
+    --border: #bfb193;
   }
 
   .dark {
