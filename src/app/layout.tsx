@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Scope_One, Shrikhand } from "next/font/google";
+import { Alegreya_Sans, Marcellus } from "next/font/google";
 import Footer from "@/components/Footer";
 import NavBar, { type NavLink } from "@/components/NavBar";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -7,8 +7,13 @@ import { getAlbums, getPosts } from "@/lib/content";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const body = Scope_One({ weight: "400", subsets: ["latin"], variable: "--font-body" });
-const title = Shrikhand({ weight: "400", subsets: ["latin"], variable: "--font-title" });
+const body = Alegreya_Sans({
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+const title = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-title" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

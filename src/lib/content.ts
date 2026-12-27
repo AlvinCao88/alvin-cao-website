@@ -5,6 +5,8 @@ import photosJson from "../../content/photos.json";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
+export type ImageFit = "cover" | "contain" | "phone";
+
 export type Project = {
   slug: string;
   title: string;
@@ -12,7 +14,8 @@ export type Project = {
   year: number;
   tech: string[];
   image?: string;
-  imageFit: "cover" | "contain";
+  /** cover: screenshot, contain: logo, phone: phone screenshot */
+  imageFit: ImageFit;
   github?: string;
   demo?: string;
   devpost?: string;
@@ -79,6 +82,14 @@ function stringList(entry: Entry, key: string): string[] {
   return value.map(String);
 }
 
+function imageFit(entry: Entry): ImageFit {
+  const value = entry.data.imageFit ?? "cover";
+  if (value !== "cover" && value !== "contain" && value !== "phone") {
+    throw new Error(`${entry.file}: "imageFit" must be cover, contain or phone`);
+  }
+  return value;
+}
+
 function isoDate(entry: Entry, key: string): string {
   const value = entry.data[key];
   const date = value instanceof Date ? value : new Date(typeof value === "string" ? value : NaN);
@@ -98,7 +109,7 @@ export function getProjects(): Project[] {
       year: required(entry, "year", "number"),
       tech: stringList(entry, "tech"),
       image: optionalString(entry, "image"),
-      imageFit: entry.data.imageFit === "contain" ? ("contain" as const) : ("cover" as const),
+      imageFit: imageFit(entry),
       github: optionalString(entry, "github"),
       demo: optionalString(entry, "demo"),
       devpost: optionalString(entry, "devpost"),

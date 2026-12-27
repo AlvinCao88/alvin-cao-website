@@ -1,17 +1,39 @@
-import { TagList } from "@/components/ProjectCard";
+import SectionHeading from "@/components/SectionHeading";
 import { skills } from "@/data/skills";
+
+const colors = {
+  accent: { text: "text-accent", ring: "border-accent", line: "bg-accent" },
+  primary: { text: "text-primary", ring: "border-primary", line: "bg-primary" },
+  ember: { text: "text-ember", ring: "border-ember", line: "bg-ember" },
+};
 
 export default function Skills() {
   return (
-    <section id="Skills" className="mx-auto w-full max-w-5xl scroll-mt-16 px-6 py-12">
-      <h2 className="mb-8 text-center font-title text-3xl md:text-5xl">Skills</h2>
-      <div className="grid gap-6 md:grid-cols-3">
-        {skills.map(({ group, items }) => (
-          <div key={group} className="rounded-2xl border-2 border-border p-5">
-            <h3 className="mb-4 font-title text-xl text-primary">{group}</h3>
-            <TagList tags={items} />
-          </div>
-        ))}
+    <section id="Skills" className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+      <SectionHeading title="Skills" aside="Rune page" />
+      <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+        {skills.map(({ group, color, items }) => {
+          const { text, ring, line } = colors[color];
+          return (
+            <div key={group}>
+              <h3 className={`mb-6 font-title text-2xl ${text}`}>{group}</h3>
+              {/* Nodes strung along a path, like a rune tree */}
+              <ul className="relative grid grid-cols-2 gap-3 sm:grid-cols-1">
+                <span aria-hidden className={`absolute bottom-6 left-[23px] top-6 hidden w-px opacity-40 sm:block ${line}`} />
+                {items.map(({ name, icon: Icon }) => (
+                  <li key={name} className="relative flex items-center gap-3 leading-tight sm:gap-4">
+                    <span
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-background text-xl ${ring} ${text}`}
+                    >
+                      <Icon aria-hidden />
+                    </span>
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

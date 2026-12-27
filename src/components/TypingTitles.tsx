@@ -24,11 +24,11 @@ export default function TypingTitles({ titles }: { titles: string[] }) {
   }, [state, title, titles.length]);
 
   return (
-    <p className="font-title text-xl text-accent-text lg:text-3xl">
+    <p className="font-title text-2xl text-accent md:text-4xl">
       {/* Screen readers, and anyone who prefers reduced motion, get the plain list. */}
-      <span className="sr-only motion-reduce:not-sr-only">{titles.join(" · ")}</span>
+      <span className="sr-only motion-reduce:not-sr-only">the {titles.join(", ")}</span>
       <span aria-hidden className="motion-reduce:hidden">
-        {title.slice(0, state.length)}
+        the {title.slice(0, state.length)}
         <span className="ml-0.5 inline-block h-[1em] w-[3px] translate-y-[0.15em] animate-pulse bg-accent" />
       </span>
     </p>

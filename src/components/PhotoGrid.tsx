@@ -28,7 +28,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
             type="button"
             onClick={() => open(i)}
             aria-label={`View ${photo.alt}`}
-            className="relative aspect-square overflow-hidden rounded-xl border-2 border-border hover:border-accent"
+            className="relative aspect-square overflow-hidden outline-accent hover:outline hover:outline-2"
           >
             <Image
               src={photo.src}
@@ -61,7 +61,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
               width={current.width}
               height={current.height}
               sizes="95vw"
-              className="h-auto max-h-[80vh] w-auto max-w-[95vw] rounded-lg object-contain"
+              className="h-auto max-h-[80vh] w-auto max-w-[95vw] object-contain"
             />
             <figcaption className="flex items-center gap-4">
               {photos.length > 1 && (

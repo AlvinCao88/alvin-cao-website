@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "@/components/Markdown";
-import { Award, ProjectLinks, TagList } from "@/components/ProjectCard";
+import { ProjectLinks, ProjectVisual, Tags } from "@/components/ProjectParts";
 import { getProjects } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,27 +28,18 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 pb-16 pt-28">
-      <Link href="/projects">← All projects</Link>
-      <h1 className="mt-6 font-title text-3xl md:text-4xl">{project.title}</h1>
-      <div className="mt-4 flex flex-col gap-4">
-        <p>{project.year}</p>
-        {project.award && <Award>{project.award}</Award>}
-        <TagList tags={project.tech} />
+    <main className="mx-auto w-full max-w-3xl px-6 pb-24 pt-12">
+      <Link href="/projects" className="link">
+        All projects
+      </Link>
+      <h1 className="mt-8 font-title text-4xl md:text-6xl">{project.title}</h1>
+      {project.award && <p className="mt-3 text-xl text-accent">{project.award}</p>}
+      <div className="mb-10 mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+        <Tags tags={[String(project.year), ...project.tech]} />
         <ProjectLinks project={project} />
       </div>
-      {project.image && (
-        <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl border-2 border-border">
-          <Image
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            fill
-            sizes="(min-width: 768px) 720px, 100vw"
-            className={project.imageFit === "contain" ? "bg-white object-contain" : "object-cover object-left-top"}
-          />
-        </div>
-      )}
-      <div className="mt-8">
+      <ProjectVisual project={project} />
+      <div className="mt-10">
         <Markdown>{project.body}</Markdown>
       </div>
     </main>
